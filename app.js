@@ -92,3 +92,21 @@ react-dom/cjs/react-dom.production.min.js:
    * LICENSE file in the root directory of this source tree.
    *)
 */
+
+;(function(){try{
+var done=false;
+function nudge(){try{window.dispatchEvent(new Event("resize"))}catch(e){}}
+function go(){
+  if(done)return; done=true;
+  try{
+    var el=document.documentElement;
+    var p=el.requestFullscreen?el.requestFullscreen():null;
+    if(p&&p.then)p.then(function(){setTimeout(nudge,60);setTimeout(nudge,400);setTimeout(nudge,900)},function(){});
+    else setTimeout(nudge,300);
+  }catch(e){}
+  try{window.removeEventListener("pointerup",go,true);window.removeEventListener("touchend",go,true);window.removeEventListener("click",go,true)}catch(e){}
+}
+try{window.addEventListener("pointerup",go,true);window.addEventListener("touchend",go,true);window.addEventListener("click",go,true)}catch(e){}
+document.addEventListener("fullscreenchange",function(){nudge();setTimeout(nudge,120);setTimeout(nudge,500);setTimeout(nudge,1000)});
+document.addEventListener("webkitfullscreenchange",function(){nudge();setTimeout(nudge,120);setTimeout(nudge,500)});
+}catch(e){}})();
