@@ -28,12 +28,13 @@ window.__ftc=new Map();
 try{const __ft0=A.fillText.bind(A);A.fillText=function(txt,x,y,mw){
 try{
 if(typeof txt!=="string"||!txt||txt.length>72||mw!==undefined)return __ft0(txt,x,y,mw);
+if(txt.indexOf("\u2022 \u{1F550}")>=0||txt.charCodeAt(0)===10084)return __ft0(txt,x,y,mw);
 if(typeof this.fillStyle!=="string"||this.globalAlpha!==1)return __ft0(txt,x,y,mw);
 const m=this.getTransform();if(!(m.a>0)||m.b!==0||m.c!==0)return __ft0(txt,x,y,mw);
 const S=m.a,tx=m.e,ty=m.f,ax=S*x+tx,ay=S*y+ty;
 const fx=Math.round((ax-Math.floor(ax))*4)/4,fy=Math.round((ay-Math.floor(ay))*4)/4;
 const al=this.textAlign,bl=this.textBaseline,dr=this.direction;
-const key=this.font+"|"+this.fillStyle+"|"+al+"|"+bl+"|"+dr+"|"+fx+"|"+fy+"|"+txt;
+const key=this.font+"|"+this.fillStyle+"|"+al+"|"+bl+"|"+dr+"|"+txt;
 let e=window.__ftc.get(key);
 if(!e){
   const mt=this.measureText(txt);
@@ -44,9 +45,9 @@ if(!e){
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;
   const c2=cv.getContext("2d");c2.setTransform(S,0,0,S,0,0);
   c2.font=this.font;c2.fillStyle=this.fillStyle;c2.textAlign="left";c2.textBaseline=bl;c2.direction=dr;
-  c2.fillText(txt,(1+fx)/S,(H/2+fy)/S);
+  c2.fillText(txt,1/S,H/2/S);
   e={cv,W,H,adv:mt.width};cv.__tx=1;
-  if(window.__ftc.size>700)window.__ftc.clear();
+  if(window.__ftc.size>20000)window.__ftc.clear();
   window.__ftc.set(key,e);
 }
 let shift=0;if(al==="center"||al==="middle")shift=e.adv*S/2;else if(al==="right"||al==="end")shift=e.adv*S;
