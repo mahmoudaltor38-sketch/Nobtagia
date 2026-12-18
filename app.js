@@ -92,3 +92,25 @@ react-dom/cjs/react-dom.production.min.js:
    * LICENSE file in the root directory of this source tree.
    *)
 */
+
+;(function(){try{
+var done=false;
+function kick(){
+  try{window.dispatchEvent(new Event("resize"))}catch(e){}
+  try{var c=document.querySelector("canvas");if(c&&c.__dbg&&c.__dbg.resume)c.__dbg.resume()}catch(e){}
+  try{var c2=document.querySelector("canvas");if(c2){var w=c2.width;c2.width=w;}}catch(e){}
+}
+function go(){
+  if(done)return; done=true;
+  try{
+    var el=document.documentElement;
+    var p=el.requestFullscreen?el.requestFullscreen():null;
+    if(p&&p.then)p.then(function(){kick();setTimeout(kick,120);setTimeout(kick,500)},function(){});
+    else setTimeout(kick,200);
+  }catch(e){}
+  try{window.removeEventListener("pointerup",go,true);window.removeEventListener("touchend",go,true);window.removeEventListener("click",go,true)}catch(e){}
+}
+try{window.addEventListener("pointerup",go,true);window.addEventListener("touchend",go,true);window.addEventListener("click",go,true)}catch(e){}
+document.addEventListener("fullscreenchange",function(){kick();setTimeout(kick,120);setTimeout(kick,500);setTimeout(kick,1000)});
+document.addEventListener("webkitfullscreenchange",function(){kick();setTimeout(kick,120);setTimeout(kick,500)});
+}catch(e){}})();
